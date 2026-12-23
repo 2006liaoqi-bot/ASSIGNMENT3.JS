@@ -31,4 +31,38 @@ rl.question("Which car do you want? (Small Car / Sedan / SUV / Luxury Car / Van)
       });
   });
 });
+function askService(count) {
+  if (count < 3) {
+    rl.question(`Do you want ${serviceNames[count]}? (1=Yes, 0=No): `, (ans) => {
+      if (Number(ans) === 1) {
+        additionalServices.push(serviceNames[count] + ": $" + servicecost[count]);
+      } else {
+        additionalServices.push(serviceNames[count] + ": $0");
+      }
+      askService(count + 1);
+    });
+  } else {
+    showReceipt();
+  }
 }
+function showReceipt() {
+  for (let i = 0; i < chosenCars.length; i++) {
+    rentalTotal = carCounts[i] * chosenCounts[i] * days;
+    console.log(`${chosenCars[i]}: ${carCounts[i]} x $${chosenCounts[i]} x ${days} days = $${rentalTotal}`);
+  }
+  console.log("Additional Services");
+  for (let i = 0; i < additionalServices.length; i++) { 
+    console.log(additionalServices[i]);
+  }
+  for (let i = 0; i < additionalServices.length; i++) {
+    if (additionalServices[i].includes("GPS Navigation: $10")) {
+      additionalServiceTotal = additionalServiceTotal + 10;
+    }
+    if (additionalServices[i].includes("Insurance: $15")) {
+      additionalServiceTotal = additionalServiceTotal + 15;
+    }
+    if (additionalServices[i].includes("Child Seat: $10")) {
+      additionalServiceTotal = additionalServiceTotal + 10;
+    }
+  }
+  
