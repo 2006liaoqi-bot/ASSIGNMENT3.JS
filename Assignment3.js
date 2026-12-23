@@ -65,4 +65,34 @@ function showReceipt() {
       additionalServiceTotal = additionalServiceTotal + 10;
     }
   }
-  
+  if (rentalTotal >= 300) {
+    discount = 30;
+  } else {
+    discount = 0;
+  }
+  let finalAmount = rentalTotal + additionalServiceTotal - discount;
+  console.log("------------------------------------");
+  console.log(`Vehicle rental total: $${rentalTotal}`);
+  console.log(`Additional services: $${additionalServiceTotal}`);
+  console.log(`Discount: $${discount}`);
+  console.log(`Final amount: $${finalAmount}`);
+  console.log("------------------------------------");
+
+  askPayment(finalAmount);
+}
+function askPayment(finalAmount) {
+  rl.question("Enter payment amount: $", (payInput) => {
+    let payment = Number(payInput);
+
+    if (payment < finalAmount) {
+      console.log("Insufficient payment! Please enter again.");
+      askPayment(finalAmount);
+    } else {
+      let change = payment - finalAmount;
+      console.log(`Payment received: $${payment}`);
+      console.log(`Change: $${change}`);
+      console.log("Thank you for choosing CityDrive!");
+      rl.close();
+    }
+  });
+}
