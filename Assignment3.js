@@ -15,29 +15,50 @@ let chosenCounts = [];
 let carCounts = [];
 let additionalServices = [];
 //the user was rented the time
-let days = 0;
+let days = [];
 //Create the final system calculation results to store the price calculated later
 let rentalTotal = 0;
 let additionalServiceTotal = 0;
 let discount = 0;
 console.log("Welcome to CityDrive Car Rentall");
 //Ask the user for the car model they need, then store it in an array.
-rl.question("Which car do you want? (Small Car / Sedan / SUV / Luxury Car / Van): ", (carInput) => {
-  for (let i = 0; i < carNames.length; i++) {
-    if (carInput.type() === carNames[i].type()) {
+function askCar() {
+  rl.question("Which car do you want? (Small Car / Sedan / SUV / Luxury Car / Van): ", (carInput) => {  for (let i = 0; i < carNames.length; i++) {
+    if (carInput.toLowerCase() === carNames[i].toLowerCase()) {
       chosenCars.push(carNames[i]);
       chosenCounts.push(carcost[i]);
     }
   }
   //Ask the user for the rental duration and store it in an array.
-   rl.question("How many do you want? ", (qtyInput) => {
+    rl.question("How many do you want? ", (qtyInput) => {
       carCounts.push(Number(qtyInput));
       rl.question("How many days do you want to rent? ", (dayInput) => {
-        days = Number(dayInput);
-        askService(0);
+        days.push(Number(dayInput));
+        rl.question("Do you want to rent another car? (1=Yes, 0=No): ", (ans) => {
+          if (Number(ans) === 1) {
+            askCar();
+          } else { 
+            //Extract the corresponding values from the relevant arrays based on the vehicle model and date selected by the user, and calculate rentalTotal.
+            for (let i = 0; i < chosenCars.length; i++) {
+              rentalTotal += carCounts[i] * chosenCounts[i] * days[i];
+              console.log(`${chosenCars[i]}: ${carCounts[i]} x $${chosenCounts[i]} x ${days[i]} days = $${carCounts[i] * chosenCounts[i] * days[i]}`);
+            }
+            //If the rentalTotal is greater than 300, there is a $30 discount; otherwise, there is no discount.
+            if (rentalTotal >= 300) {
+              discount = 30;
+            } else {
+              discount = 0;
+            }
+            console.log(`Rental Total: $${rentalTotal}`);
+            console.log(`Discount: $${discount}`);
+            askService(0);
+          }
+        });
       });
+    });
   });
-});
+}
+askCar();
 //Loop to ask the user whether they need any additional services, asking in sequence for each additional service name that was created, where 1 means yes and 0 means no.
 function askService(count) {
   if (count < 3) {
@@ -53,14 +74,9 @@ function askService(count) {
     showReceipt();
   }
 }
-//Extract the corresponding values from the relevant arrays based on the vehicle model and date selected by the user, and calculate rentalTotal.
 function showReceipt() {
-  for (let i = 0; i < chosenCars.length; i++) {
-    rentalTotal = carCounts[i] * chosenCounts[i] * days;
-    console.log(`${chosenCars[i]}: ${carCounts[i]} x $${chosenCounts[i]} x ${days} days = $${rentalTotal}`);
-  }
   console.log("Additional Services:");
-  for (let i = 0; i < additionalServices.length; i++) { 
+  for (let i = 0; i < additionalServices.length; i++) {  
     console.log(additionalServices[i]);
   }
   //Based on the user’s selection from the loop above, review them in order, calculate the corresponding additional service prices, and determine the additionalserviceTotal.
@@ -74,12 +90,6 @@ function showReceipt() {
     if (additionalServices[i].includes("Child Seat: $10")) {
       additionalServiceTotal = additionalServiceTotal + 10;
     }
-  }
-  //If the rentalTotal is greater than 300, there is a $30 discount; otherwise, there is no discount.
-  if (rentalTotal >= 300) {
-    discount = 30;
-  } else {
-    discount = 0;
   }
   //Calculate the final total amount
   let finalAmount = rentalTotal + additionalServiceTotal - discount;
