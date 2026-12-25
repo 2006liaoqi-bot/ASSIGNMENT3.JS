@@ -23,8 +23,9 @@ let discount = 0;
 console.log("Welcome to CityDrive Car Rentall");
 //Ask the user for the car model they need, then store it in an array.
 function askCar() {
-  rl.question("Which car do you want? (Small Car / Sedan / SUV / Luxury Car / Van): ", (carInput) => {  for (let i = 0; i < carNames.length; i++) {
-    if (carInput.toLowerCase() === carNames[i].toLowerCase()) {
+  rl.question("Which car do you want? (Small Car / Sedan / SUV / Luxury Car / Van): ", (carInput) => { 
+     for (let i = 0; i < carNames.length; i++) {
+      if (carInput.toLowerCase() === carNames[i].toLowerCase()) {
       chosenCars.push(carNames[i]);
       chosenCounts.push(carcost[i]);
     }
@@ -34,6 +35,7 @@ function askCar() {
       carCounts.push(Number(qtyInput));
       rl.question("How many days do you want to rent? ", (dayInput) => {
         days.push(Number(dayInput));
+        //Ask the user whether they want to rent another car, if yes, call the askCar function again, if no, calculate the total rental cost and discount.
         rl.question("Do you want to rent another car? (1=Yes, 0=No): ", (ans) => {
           if (Number(ans) === 1) {
             askCar();
