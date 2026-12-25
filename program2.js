@@ -1,21 +1,21 @@
-console.log("hello student");
+const readline = require("readline");
 
-let st_name ="Leo";
-let st_age = 20;
-
-console.log(st_name);
-console.log(st_age);
-
-const price =10;
-const number = 3;
-
-let total = price * number;
-
-console.log("Total: " + total);
-
-function niha(someone) {console.log("niha " + someone);}
-
-niha("Ethan");
-niha("all students");
-niha("everyone")
-niha("who are you ?");
+const rl = readline.createInterface({
+  input: process.stdin,
+  output: process.stdout
+});
+rl.question("Price of first item: ", (first) => {
+  rl.question("Price of second item: ", (second) => {
+    rl.question("Price of third item: ", (third) => {
+      rl.question("Price of fourth item: ", (fourth) => {
+        const price1 = Number(first);
+        const price2 = Number(second);
+        const price3 = Number(third);
+        const price4 = Number(fourth);
+        const total = price1 + price2 + price3 + price4;
+        console.log(`Total cost: $${total}`);
+        rl.close();
+      });
+    });
+  });
+});
